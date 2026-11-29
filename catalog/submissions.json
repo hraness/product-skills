@@ -2336,9 +2336,9 @@
       },
       "submittedAt": "2026-11-16T02:06:23.000Z",
       "github": {
-        "state": "open",
-        "updatedAt": "2026-11-16T02:06:42.000Z",
-        "mergedAt": null
+        "state": "closed",
+        "updatedAt": "2026-11-29T12:04:27.000Z",
+        "mergedAt": "2026-11-29T12:04:26.000Z"
       }
     },
     {
@@ -2420,8 +2420,8 @@
       },
       "submittedAt": "2026-11-17T00:05:02.000Z",
       "github": {
-        "state": "open",
-        "updatedAt": "2026-11-17T00:05:02.000Z",
+        "state": "closed",
+        "updatedAt": "2026-11-29T09:37:52.000Z",
         "mergedAt": null
       }
     },
