@@ -29,11 +29,11 @@ The [submission catalog](../catalog/submissions.json) owns saved searches, revie
 | Yaptake | [davepoon/buildwithclaude #744](https://github.com/davepoon/buildwithclaude/pull/744) | 2026-11-16 | Merged 2026-11-17 |
 | Textmock | [davepoon/buildwithclaude #745](https://github.com/davepoon/buildwithclaude/pull/745) | 2026-11-16 | Closed; no merge |
 | Sponge | [VoltAgent/official-mcp-servers #102](https://github.com/VoltAgent/official-mcp-servers/pull/102) | 2026-11-16 | Submitted; open |
-| Yaptake | [VoltAgent/official-mcp-servers #103](https://github.com/VoltAgent/official-mcp-servers/pull/103) | 2026-11-16 | Submitted; open |
+| Yaptake | [VoltAgent/official-mcp-servers #103](https://github.com/VoltAgent/official-mcp-servers/pull/103) | 2026-11-16 | Merged 2026-11-29 |
 | Yaptake | [juancarlospaco/awesome-streaming-tools #85](https://github.com/juancarlospaco/awesome-streaming-tools/pull/85) | 2026-11-16 | Merged 2026-11-16 |
 | Yaptake | [ThatGuySam/doesitarm #1149](https://github.com/ThatGuySam/doesitarm/pull/1149) | 2026-11-17 | Merged 2026-11-27 |
 | Yaptake | [steven2358/awesome-generative-ai #2218](https://github.com/steven2358/awesome-generative-ai/pull/2218) | 2026-11-17 | Submitted; open |
-| Textmock | [darelova/Awesome-Design-Resources-List #102](https://github.com/darelova/Awesome-Design-Resources-List/pull/102) | 2026-11-17 | Submitted; open |
+| Textmock | [darelova/Awesome-Design-Resources-List #102](https://github.com/darelova/Awesome-Design-Resources-List/pull/102) | 2026-11-17 | Closed; no merge |
 | Sponge | [jaywcjlove/awesome-mac #4708](https://github.com/jaywcjlove/awesome-mac/pull/4708) | 2026-11-17 | Submitted; open |
 | Sponge | [gendotnew/macos-apps #270](https://github.com/gendotnew/macos-apps/pull/270) | 2026-11-17 | Submitted; open |
 | Sponge | [ThatGuySam/doesitarm #1150](https://github.com/ThatGuySam/doesitarm/pull/1150) | 2026-11-17 | Submitted; open |
