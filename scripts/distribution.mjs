@@ -15,12 +15,26 @@ import { DIRECTORY_FILE, DIRECTORY_IDS, initialDirectoryObservations, mergePendi
 // Each product's id and origin guard where its links and packages point. Its name, like its
 // line and icon, is the product's own: read it from the portfolio (or the product's bundle),
 // never from a copy here, so a renamed product needs no change in this repository.
-export const PRODUCTS = Object.freeze({ oh: { url: 'https://oh.computer' }, yaptake: { url: 'https://yaptake.com' }, textmock: { url: 'https://textmock.com' }, sponge: { url: 'https://sponge.computer' } });
+export const PRODUCTS = Object.freeze({ oh: { url: 'https://ohputer.com' }, yaptake: { url: 'https://yaptake.com' }, textmock: { url: 'https://textmock.com' }, sponge: { url: 'https://sponge.computer' } });
+// A product's earlier origin, which answers with a same-path permanent redirect to its url.
+// Records written before the move may still name it, so comparisons of outside records
+// accept it. Everything generated here uses the product's url. OH moved on 2026-11-23.
+export const LEGACY_ORIGINS = Object.freeze({ oh: Object.freeze(['https://oh.computer']) });
+export function productOrigins(id) {
+  need(typeof id === 'string' && Object.hasOwn(PRODUCTS, id), 'Unknown product');
+  return [PRODUCTS[id].url, ...(Object.hasOwn(LEGACY_ORIGINS, id) ? LEGACY_ORIGINS[id] : [])];
+}
+// The same path on the product's current origin, for an address on a legacy origin.
+export function canonicalUrl(id, value) {
+  const u = new URL(value);
+  if (!productOrigins(id).slice(1).includes(u.origin)) return value;
+  return value === u.origin ? PRODUCTS[id].url : `${PRODUCTS[id].url}${u.pathname}${u.search}${u.hash}`;
+}
 // These sites can appear in the profile without a downloadable product skill.
 export const PROFILE_ONLY = Object.freeze({ dawn: { url: 'https://dawnav.com' }, yiii: { url: 'https://yiii.io' }, aicharts: { url: 'https://aicharts.io' } });
 // Directory listing links. Only pages the product site actually serves; a missing page stays unset rather than pointing somewhere generic.
 export const LISTING_LINKS = Object.freeze({
-  oh: { privacyPolicyUrl: 'https://oh.computer/privacy', supportUrl: 'https://oh.computer/support', termsOfServiceUrl: 'https://oh.computer/terms' },
+  oh: { privacyPolicyUrl: 'https://ohputer.com/privacy', supportUrl: 'https://ohputer.com/support', termsOfServiceUrl: 'https://ohputer.com/terms' },
   yaptake: { privacyPolicyUrl: 'https://yaptake.com/privacy', supportUrl: 'https://yaptake.com/support', termsOfServiceUrl: 'https://yaptake.com/terms' },
   textmock: { privacyPolicyUrl: 'https://textmock.com/privacy', termsOfServiceUrl: 'https://textmock.com/terms' },
   sponge: { privacyPolicyUrl: 'https://sponge.computer/privacy', supportUrl: 'https://sponge.computer/support' },
@@ -89,7 +103,7 @@ export function clawhubPublicationUrl(product) { need(Object.hasOwn(PRODUCTS, pr
 function publicUrl(value, allowedOrigins) {
   need(typeof value === 'string' && value.length <= 500, 'Invalid URL');
   const u = new URL(value);
-  const productOrigin = [...Object.values(PRODUCTS), ...Object.values(PROFILE_ONLY)].some((p) => p.url === u.origin);
+  const productOrigin = [...Object.values(PRODUCTS), ...Object.values(PROFILE_ONLY)].some((p) => p.url === u.origin) || Object.values(LEGACY_ORIGINS).some((origins) => origins.includes(u.origin));
   need(u.protocol === 'https:' && !u.username && !u.password && !u.port && !u.search && allowedOrigins.includes(u.origin) && !(productOrigin && (u.pathname.includes('%') || /\/(?:api|account|library|s|@[^/]+)(?:\/|$)/.test(u.pathname))), 'URL is outside the public allowlist');
   return u;
 }
@@ -100,7 +114,7 @@ function inspectText(value, id, member = null) {
     const url = match[0].replace(/[.,;]$/, '');
     // The selected encoder constructs a link at runtime; it contains no share payload.
     const helperTemplate = id === 'textmock' && member === TEXTMOCK_HELPER && url === 'https://textmock.com/s#${fragment}';
-    publicUrl(helperTemplate ? PRODUCTS.textmock.url : url, [(Object.hasOwn(PRODUCTS, id) ? PRODUCTS : PROFILE_ONLY)[id].url, 'https://hraness.com', 'https://www.npmjs.com', 'https://registry.npmjs.org', 'https://skills.sh', 'https://www.skills.sh', 'https://agentskills.io', 'https://agent-plugins.org']);
+    publicUrl(helperTemplate ? PRODUCTS.textmock.url : url, [...(Object.hasOwn(PRODUCTS, id) ? productOrigins(id) : [PROFILE_ONLY[id].url]), 'https://hraness.com', 'https://www.npmjs.com', 'https://registry.npmjs.org', 'https://skills.sh', 'https://www.skills.sh', 'https://agentskills.io', 'https://agent-plugins.org']);
   }
 }
 // A product name is shown as it stands in Markdown links, tables and listings: one line,
@@ -117,16 +131,17 @@ export function validateBundle(input, id) {
   const m = bundle.manifest;
   keys(m, ['schemaVersion', 'product', 'runtime', 'license'], ['mcp']); need(m.schemaVersion === 1 && m.license === 'MIT', 'Unsupported manifest or license');
   keys(m.product, ['id', 'name', 'url', 'description', 'agentGuideUrl']);
-  need(m.product.id === id && m.product.url === PRODUCTS[id].url, 'Product identity mismatch'); productName(m.product.name, id);
+  // The record may name a legacy origin, but its product, install and guide addresses share one.
+  need(m.product.id === id && productOrigins(id).includes(m.product.url), 'Product identity mismatch'); productName(m.product.name, id);
   text(m.product.description, 300); need(!/[\r\n]/.test(m.product.description), 'Product description must be one line'); inspectText(m.product.description, id);
-  const guide = publicUrl(m.product.agentGuideUrl, [PRODUCTS[id].url]); need(guide.pathname.startsWith('/docs/') && !guide.hash, 'A public product agent guide is required');
+  const guide = publicUrl(m.product.agentGuideUrl, [m.product.url]); need(guide.pathname.startsWith('/docs/') && !guide.hash, 'A public product agent guide is required');
   const r = m.runtime; keys(r, ['command', 'version', 'install'], ['node', 'bun', 'build', 'platform', 'versionScope', 'helper']);
   need(r.command === (id === 'textmock' ? 'textmock-link' : id === 'oh' ? 'oh-router' : id), 'Runtime command mismatch'); version(r.version);
   if (r.install.type === 'npm') {
     keys(r.install, ['type', 'package', 'version']); need(id === 'sponge' && r.install.package === '@hraness/sponge' && r.install.version === r.version && r.build === undefined && r.platform === undefined && r.bun === undefined && r.versionScope === undefined && r.helper === undefined, 'npm runtime mismatch');
     need(typeof r.node === 'string' && /^>=\d+\.\d+\.\d+$/.test(r.node), 'Exact minimum Node version is required');
   } else if (r.install.type === 'app') {
-    keys(r.install, ['type', 'url']); need(['yaptake', 'oh'].includes(id) && r.install.url === PRODUCTS[id].url && r.node === undefined && r.bun === undefined && r.versionScope === undefined && r.helper === undefined && typeof r.build === 'string' && /^[1-9]\d{0,8}$/.test(r.build), 'App runtime mismatch');
+    keys(r.install, ['type', 'url']); need(['yaptake', 'oh'].includes(id) && r.install.url === m.product.url && r.node === undefined && r.bun === undefined && r.versionScope === undefined && r.helper === undefined && typeof r.build === 'string' && /^[1-9]\d{0,8}$/.test(r.build), 'App runtime mismatch');
     keys(r.platform, ['os', 'architecture', 'minimumVersion']); need(r.platform.os === 'macos' && r.platform.architecture === 'arm64' && /^\d+\.\d+(?:\.\d+)?$/.test(r.platform.minimumVersion), 'Unsupported app platform');
   } else if (r.install.type === 'web') {
     keys(r.install, ['type', 'url']); keys(r.helper, ['path', 'node']);
@@ -137,9 +152,11 @@ export function validateBundle(input, id) {
   keys(bundle.files, [skillPath, 'LICENSE', 'README.md', ...(id === 'textmock' ? [TEXTMOCK_HELPER] : [])]);
   if (id === 'textmock') need(Buffer.byteLength(bundle.files[TEXTMOCK_HELPER]) <= 16384, 'Textmock helper exceeds 16 KiB');
   for (const [member, value] of Object.entries(bundle.files)) inspectText(value, id, member);
-  const skill = bundle.files[skillPath];
-  need(skill.startsWith('---\n') && new RegExp(`(?:^|\\n)name: ${id}\\n`).test(skill) && /\ndescription: [^\n]+(?:\n|$)/.test(skill.split('\n---\n')[0]) && skill.includes(m.product.agentGuideUrl), 'Skill frontmatter or guide mismatch');
-  need(bundle.files['README.md'].split(/\s+/).length >= 40 && bundle.files['README.md'].includes(m.product.url) && bundle.files['README.md'].includes(m.product.agentGuideUrl), 'README needs setup and a product guide');
+  const skill = bundle.files[skillPath]; const readme = bundle.files['README.md'];
+  // Bundled text may link the guide on any accepted origin, at the same path.
+  const guides = [m.product.agentGuideUrl, ...productOrigins(id).map((origin) => `${origin}${guide.pathname}`)];
+  need(skill.startsWith('---\n') && new RegExp(`(?:^|\\n)name: ${id}\\n`).test(skill) && /\ndescription: [^\n]+(?:\n|$)/.test(skill.split('\n---\n')[0]) && guides.some((url) => skill.includes(url)), 'Skill frontmatter or guide mismatch');
+  need(readme.split(/\s+/).length >= 40 && productOrigins(id).some((origin) => readme.includes(origin)) && guides.some((url) => readme.includes(url)), 'README needs setup and a product guide');
   need(bundle.files.LICENSE.includes('MIT License') && bundle.files.LICENSE.includes('Permission is hereby granted') && bundle.files.LICENSE.includes('THE SOFTWARE IS PROVIDED "AS IS"'), 'MIT text is missing');
   return bundle;
 }
@@ -149,7 +166,7 @@ export function validatePortfolio(portfolio) {
   const seen = new Set();
   for (const p of portfolio.projects) {
     keys(p, ['id', 'name', 'url', 'short', 'icon']); const known = Object.hasOwn(PRODUCTS, p.id) ? PRODUCTS[p.id] : Object.hasOwn(PROFILE_ONLY, p.id) ? PROFILE_ONLY[p.id] : null;
-    need(typeof p.id === 'string' && known && !seen.has(p.id) && p.url === known.url && p.icon === `/products/${p.id}/icon.png`, 'Portfolio identity mismatch'); productName(p.name, p.id); text(p.short, 100); need(!/[\r\n]/.test(p.short), 'Product summary must be one line'); inspectText(p.short, p.id); seen.add(p.id);
+    need(typeof p.id === 'string' && known && !seen.has(p.id) && (Object.hasOwn(PRODUCTS, p.id) ? productOrigins(p.id) : [known.url]).includes(p.url) && p.icon === `/products/${p.id}/icon.png`, 'Portfolio identity mismatch'); productName(p.name, p.id); text(p.short, 100); need(!/[\r\n]/.test(p.short), 'Product summary must be one line'); inspectText(p.short, p.id); seen.add(p.id);
   }
   need(Object.keys(PRODUCTS).every((id) => seen.has(id)), 'Invalid portfolio');
   return portfolio;
@@ -170,7 +187,7 @@ export function verifyApp(bundle, release, feed) {
   need(release?.schemaVersion === 1 && object(release.release), 'No admitted app release');
   const live = release.release;
   need(live.version === r.version && live.architecture === r.platform.architecture && live.minimumMacOS === r.platform.minimumVersion && /^[a-f0-9]{64}$/.test(live.sha256), 'App release does not match the source bundle');
-  const u = publicUrl(live.url, [bundle.manifest.product.url]); need(u.pathname.startsWith(`/downloads/${live.sha256}/`) && u.pathname.endsWith('.zip'), 'App archive identity mismatch');
+  const u = publicUrl(live.url, productOrigins(bundle.manifest.product.id)); need(u.pathname.startsWith(`/downloads/${live.sha256}/`) && u.pathname.endsWith('.zip'), 'App archive identity mismatch');
   need(live.notarization?.status?.toLowerCase() === 'accepted' && live.notarization.stapleValidated === true && live.notarization.gatekeeperAccepted === true, 'App release is not admitted');
   need(typeof feed === 'string' && Buffer.byteLength(feed) <= 262144 && !/<!DOCTYPE|<!ENTITY/i.test(feed), 'Unsupported appcast');
   const item = /<item\b[^>]*>([\s\S]*?)<\/item>/.exec(feed)?.[1]; need(item, 'No appcast item');
@@ -180,9 +197,10 @@ export function verifyApp(bundle, release, feed) {
   return { type: 'app', sha256: live.sha256, metadataHash: digest(canonical(release)), feedHash: digest(feed) };
 }
 export async function qualify(bundle, { fetchImpl = fetch } = {}) {
-  const { runtime, product } = bundle.manifest;
-  // Guide availability is checked only when the source bundle changes.
-  const guide = await download(product.agentGuideUrl, { fetchImpl, limit: 512000 }); need(guide.body.includes(product.name), 'Product guide is unavailable');
+  const { runtime, product } = bundle.manifest; const origin = productOrigins(product.id)[0];
+  // Guide availability is checked only when the source bundle changes. A guide named on a
+  // legacy origin is read at the same path on the current one; redirects stay refused.
+  const guide = await download(canonicalUrl(product.id, product.agentGuideUrl), { fetchImpl, limit: 512000 }); need(guide.body.includes(product.name), 'Product guide is unavailable');
   if (runtime.install.type === 'npm') {
     const result = await download(`https://registry.npmjs.org/${encodeURIComponent(runtime.install.package)}/${runtime.version}`, { fetchImpl, limit: 262144 });
     const metadata = JSON.parse(result.body);
@@ -192,11 +210,11 @@ export async function qualify(bundle, { fetchImpl = fetch } = {}) {
     return { type: 'npm', package: metadata.name, version: metadata.version, integrity: metadata.dist.integrity };
   }
   if (runtime.install.type === 'web') {
-    const helper = await download(`${product.url}/integrations/textmock-link.mjs`, { fetchImpl, limit: 16384 });
+    const helper = await download(`${origin}/integrations/textmock-link.mjs`, { fetchImpl, limit: 16384 });
     need(helper.body === bundle.files[TEXTMOCK_HELPER], 'Public Textmock helper differs from the selected file');
     return { type: 'web', version: runtime.version, helperHash: digest(helper.body), node: runtime.helper.node };
   }
-  const [release, feed] = await Promise.all([download(`${product.url}/release.json`, { fetchImpl, limit: 262144 }), download(`${product.url}/appcast.xml`, { fetchImpl, limit: 262144 })]);
+  const [release, feed] = await Promise.all([download(`${origin}/release.json`, { fetchImpl, limit: 262144 }), download(`${origin}/appcast.xml`, { fetchImpl, limit: 262144 })]);
   return verifyApp(bundle, JSON.parse(release.body), feed.body);
 }
 function stateCheck(state) {
@@ -264,8 +282,9 @@ export function render(state, bundles, portfolio, ledger = { schemaVersion: 1, p
       for (const [path, value] of Object.entries(renderRaycast(m, '../../README.md'))) output[base + '/adapters/raycast/' + path] = value;
       for (const [path, value] of Object.entries(renderRaycast(m, '../../plugins/sponge/README.md'))) output['adapters/raycast/' + path] = value;
     }
-    const common = { name: id, version, description: m.product.description, author: { name: 'Hraness', url: 'https://hraness.com' }, homepage: m.product.agentGuideUrl, repository: REPOSITORY, license: 'MIT' };
-    const oa = { requires_local_executor: true, interface: listingInterface(m, portfolio.projects.find((p) => p.id === id), Boolean(e.listingIcon)) };
+    // Generated metadata links the product's current origin; the bundled files stay as the product wrote them.
+    const common = { name: id, version, description: m.product.description, author: { name: 'Hraness', url: 'https://hraness.com' }, homepage: canonicalUrl(id, m.product.agentGuideUrl), repository: REPOSITORY, license: 'MIT' };
+    const oa = { requires_local_executor: true, interface: { ...listingInterface(m, portfolio.projects.find((p) => p.id === id), Boolean(e.listingIcon)), websiteURL: PRODUCTS[id].url } };
     output[`${base}/plugin.json`] = json({ $schema: PLUGIN_SCHEMA, ...common, extensions: { 'com.openai': oa } });
     output[`${base}/.codex-plugin/plugin.json`] = json({ ...common, skills: './skills/', ...oa, ...(m.mcp ? { mcpServers: id === 'sponge' ? './mcp.codex.json' : './.mcp.json' } : {}) });
     output[`${base}/.claude-plugin/plugin.json`] = json({ ...common, displayName: m.product.name, ...LISTING_LINKS[id], skills: './skills/', ...(e.listingIcon ? { icon: './assets/icon.png' } : {}) });
@@ -294,7 +313,7 @@ export function render(state, bundles, portfolio, ledger = { schemaVersion: 1, p
     const source = DIRECTORY_IDS.includes(id) ? sourceSkillIdentity(id, skillFiles) : null; const observation = source ? directories.observations.find((row) => row.product === id) : null;
     return [id, { version, contentHash: state.products[id].contentHash, artifactHash, github: published('github') ? 'published' : 'release_required', skillsSh: source && observation?.sourceSkillHash === source.sourceSkillHash ? 'listed' : 'listing_verification_required', skillsShFirstVerifiedAt: observation?.firstVerifiedAt ?? null, chatgpt: published('chatgpt') ? 'published' : bundles[id].manifest.mcp ? 'eligibility_and_review_required' : 'review_required', claude: published('claude') ? 'published' : 'review_required', cursor: published('cursor') ? 'published' : 'review_required' }];
   })) });
-  output['README.md'] = `# Hraness product skills\n\nSkills for working with [Hraness](https://hraness.com) products from a coding agent. Each package explains its workflow, setup and first task.\n\n${ids.length ? '## Product packages\n\n' + ids.map((id) => `- [${names[id]}](plugins/${id}/README.md): ${portfolio.projects.find((p) => p.id === id).short}`).join('\n') + '\n\nRead the product package for its app, command and access requirements.\n\n```sh\nnpx skills add hraness/product-skills\n```\n\nChoose the product skill during installation, then follow its setup and first task. ' : 'Product packages are being prepared. ' }${ids.includes('sponge') ? `Use ${names.sponge}'s [Raycast commands](adapters/raycast/README.md) to queue URLs and search saved text.\n\n` : ''}A package available here may still be awaiting directory review or host testing. See [package status](catalog/store-status.json), [skills.sh listing observations](docs/DIRECTORY_OBSERVATIONS.md) and [verified publications](publication-ledger.json).\n\n## Product pages\n\n${portfolio.projects.filter((p) => Object.hasOwn(PRODUCTS, p.id)).map((p) => `- [${p.name}](${p.url}): ${p.short}`).join('\n')}\n\n## Check a package\n\nUse Node.js 24. Run \`npm run check\` to validate sources, generated copies and package metadata. \`npm run package\` writes deterministic plugin ZIPs and \`SHA256SUMS\` under \`dist/\`. The package license covers these skills and integration files; product applications have their own terms.\n\n[Maintain packages](docs/MAINTAINING.md) · [Prepare a directory submission](docs/DIRECTORY_SUBMISSIONS.md) · [Submission index](docs/SUBMISSIONS.md) · [MIT license](LICENSE)\n`;
+  output['README.md'] = `# Hraness product skills\n\nSkills for working with [Hraness](https://hraness.com) products from a coding agent. Each package explains its workflow, setup and first task.\n\n${ids.length ? '## Product packages\n\n' + ids.map((id) => `- [${names[id]}](plugins/${id}/README.md): ${portfolio.projects.find((p) => p.id === id).short}`).join('\n') + '\n\nRead the product package for its app, command and access requirements.\n\n```sh\nnpx skills add hraness/product-skills\n```\n\nChoose the product skill during installation, then follow its setup and first task. ' : 'Product packages are being prepared. ' }${ids.includes('sponge') ? `Use ${names.sponge}'s [Raycast commands](adapters/raycast/README.md) to queue URLs and search saved text.\n\n` : ''}A package available here may still be awaiting directory review or host testing. See [package status](catalog/store-status.json), [skills.sh listing observations](docs/DIRECTORY_OBSERVATIONS.md) and [verified publications](publication-ledger.json).\n\n## Product pages\n\n${portfolio.projects.filter((p) => Object.hasOwn(PRODUCTS, p.id)).map((p) => `- [${p.name}](${PRODUCTS[p.id].url}): ${p.short}`).join('\n')}\n\n## Check a package\n\nUse Node.js 24. Run \`npm run check\` to validate sources, generated copies and package metadata. \`npm run package\` writes deterministic plugin ZIPs and \`SHA256SUMS\` under \`dist/\`. The package license covers these skills and integration files; product applications have their own terms.\n\n[Maintain packages](docs/MAINTAINING.md) · [Prepare a directory submission](docs/DIRECTORY_SUBMISSIONS.md) · [Submission index](docs/SUBMISSIONS.md) · [MIT license](LICENSE)\n`;
   if (submissions) output[SUBMISSIONS_INDEX] = renderSubmissions(submissions, { ledger, directories, names, stores: JSON.parse(output['catalog/store-status.json']).products });
   return output;
 }

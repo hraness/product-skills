@@ -1,18 +1,18 @@
 {
   "name": "oh",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Supervise Claude Code and Codex sessions in a native Mac app, share one Vercel Board, and pair machines over Cloudflare Tunnel.",
   "author": {
     "name": "Hraness",
     "url": "https://hraness.com"
   },
-  "homepage": "https://oh.computer/docs/agents",
+  "homepage": "https://ohputer.com/docs/agents",
   "repository": "https://github.com/hraness/product-skills",
   "license": "MIT",
   "displayName": "OH",
-  "privacyPolicyUrl": "https://oh.computer/privacy",
-  "supportUrl": "https://oh.computer/support",
-  "termsOfServiceUrl": "https://oh.computer/terms",
+  "privacyPolicyUrl": "https://ohputer.com/privacy",
+  "supportUrl": "https://ohputer.com/support",
+  "termsOfServiceUrl": "https://ohputer.com/terms",
   "skills": "./skills/",
   "icon": "./assets/icon.png"
 }

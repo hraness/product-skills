@@ -8,7 +8,7 @@
       "name": "oh",
       "source": "./plugins/oh",
       "description": "Supervise Claude Code and Codex sessions in a native Mac app, share one Vercel Board, and pair machines over Cloudflare Tunnel.",
-      "version": "0.1.2"
+      "version": "0.1.3"
     },
     {
       "name": "sponge",

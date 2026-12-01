@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "oh",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Supervise Claude Code and Codex sessions in a native Mac app, share one Vercel Board, and pair machines over Cloudflare Tunnel.",
   "author": {
     "name": "Hraness",
     "url": "https://hraness.com"
   },
-  "homepage": "https://oh.computer/docs/agents",
+  "homepage": "https://ohputer.com/docs/agents",
   "repository": "https://github.com/hraness/product-skills",
   "license": "MIT",
   "extensions": {
@@ -20,7 +20,7 @@
         "developerName": "Hraness",
         "category": "Productivity",
         "capabilities": [],
-        "websiteURL": "https://oh.computer",
+        "websiteURL": "https://ohputer.com",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       }

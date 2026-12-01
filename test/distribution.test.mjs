@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { PRODUCTS, appendPublications, checkLedgerAppendOnly, checkPackageFingerprints, clawhubPublicationId, clawhubPublicationUrl, digest, download, packages, parseUnique, reconcile as reconcileSources, recordGithub, render, renderedPackageFingerprint, validateBundle, validateLedger, validatePortfolio, verifyApp, zip } from '../scripts/distribution.mjs';
+import { PRODUCTS, appendPublications, canonicalUrl, checkLedgerAppendOnly, checkPackageFingerprints, clawhubPublicationId, clawhubPublicationUrl, digest, download, packages, parseUnique, productOrigins, reconcile as reconcileSources, recordGithub, render, renderedPackageFingerprint, validateBundle, validateLedger, validatePortfolio, verifyApp, zip } from '../scripts/distribution.mjs';
 import { withOriginalIcon } from './fixtures/listing-icon.mjs';
 const reconcile = (options) => reconcileSources({ ...options, fetchImpl: withOriginalIcon(options.fetchImpl ?? fetch) });
 
@@ -357,5 +357,94 @@ test('Claude manifests carry only the listing links each product site serves', a
     for (const url of Object.values(links)) assert.equal(new URL(url).origin, PRODUCTS[id].url);
     const manifest = JSON.parse(await readFile(new URL(`../plugins/${id}/.claude-plugin/plugin.json`, import.meta.url), 'utf8'));
     for (const key of ['privacyPolicyUrl', 'supportUrl', 'termsOfServiceUrl']) assert.equal(manifest[key], links[key]);
+  }
+});
+
+// OH moved from oh.computer to ohputer.com, which oh.computer answers with a same-path 308.
+const OH_LEGACY = 'https://oh.computer'; const OH_CURRENT = 'https://ohputer.com';
+function ohBundle(origin = OH_CURRENT, { skillOrigin = origin, readmeOrigin = origin, guideOrigin = origin, installOrigin = origin } = {}) {
+  const p = portfolio.projects.find((project) => project.id === 'oh');
+  return { schemaVersion: 1, manifest: { schemaVersion: 1, product: { id: 'oh', name: p.name, url: origin, description: p.short, agentGuideUrl: `${guideOrigin}/docs/agents` }, runtime: { command: 'oh-router', version: '0.2.87', build: '99', install: { type: 'app', url: installOrigin }, platform: { os: 'macos', architecture: 'arm64', minimumVersion: '15.0' } }, license: 'MIT' }, files: { 'skills/oh/SKILL.md': `---\nname: oh\ndescription: Use ${p.name} for a local product task.\n---\n\nInstall [${p.name}](${skillOrigin}), then read the [agent guide](${skillOrigin}/docs/agents) and the [CLI reference](${skillOrigin}/docs/cli).\n`, LICENSE: license, 'README.md': `# ${p.name}\n\nThis is a synthetic package fixture for tests. Install the local product from [its site](${readmeOrigin}), then read the [agent guide](${readmeOrigin}/docs/agents) to choose a project, inspect its current state, complete the requested task and verify its result. The fixture does not claim a published product release.\n` } };
+}
+function ohRelease(archiveOrigin = OH_CURRENT, enclosureOrigin = archiveOrigin) {
+  const sha = 'c'.repeat(64); const signature = `${'C'.repeat(86)}==`; const url = (origin) => `${origin}/downloads/${sha}/OH-0.2.87.zip`;
+  const release = { schemaVersion: 1, release: { version: '0.2.87', architecture: 'arm64', minimumMacOS: '15.0', sha256: sha, url: url(archiveOrigin), notarization: { status: 'Accepted', stapleValidated: true, gatekeeperAccepted: true }, sparkle: { length: 4321, edSignature: signature } } };
+  const feed = `<rss><channel><item><sparkle:version>99</sparkle:version><sparkle:shortVersionString>0.2.87</sparkle:shortVersionString><sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion><sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements><enclosure url="${url(enclosureOrigin)}" length="4321" sparkle:edSignature="${signature}"/></item></channel></rss>`;
+  return { release, feed };
+}
+test('OH addresses resolve to ohputer.com, with oh.computer accepted only as its legacy origin', () => {
+  assert.equal(PRODUCTS.oh.url, OH_CURRENT); assert.deepEqual(productOrigins('oh'), [OH_CURRENT, OH_LEGACY]); assert.deepEqual(productOrigins('sponge'), ['https://sponge.computer']);
+  assert.equal(canonicalUrl('oh', `${OH_LEGACY}/docs/agents`), `${OH_CURRENT}/docs/agents`); assert.equal(canonicalUrl('oh', OH_LEGACY), OH_CURRENT);
+  for (const value of [`${OH_CURRENT}/docs/agents`, OH_CURRENT, 'https://www.oh.computer/docs/agents', 'https://oh.computer.example.test/docs/agents']) assert.equal(canonicalUrl('oh', value), value);
+  assert.equal(canonicalUrl('sponge', `${OH_LEGACY}/docs/agents`), `${OH_LEGACY}/docs/agents`); assert.throws(() => productOrigins('dawn'));
+});
+test('an OH record on either origin is admitted when its product, install and guide addresses agree', () => {
+  assert.doesNotThrow(() => validateBundle(ohBundle(OH_CURRENT), 'oh'));
+  assert.doesNotThrow(() => validateBundle(ohBundle(OH_LEGACY), 'oh'));
+  // OH 0.2.87 names oh.computer in its manifest and README while its skill links only ohputer.com.
+  assert.doesNotThrow(() => validateBundle(ohBundle(OH_LEGACY, { skillOrigin: OH_CURRENT }), 'oh'));
+  assert.doesNotThrow(() => validateBundle(ohBundle(OH_CURRENT, { readmeOrigin: OH_LEGACY }), 'oh'));
+  for (const [label, b] of [
+    ['guide on the other origin', ohBundle(OH_CURRENT, { guideOrigin: OH_LEGACY })],
+    ['guide on the other origin', ohBundle(OH_LEGACY, { guideOrigin: OH_CURRENT })],
+    ['install on the other origin', ohBundle(OH_LEGACY, { installOrigin: OH_CURRENT })],
+    ['install on the other origin', ohBundle(OH_CURRENT, { installOrigin: OH_LEGACY })],
+    ['www product', ohBundle('https://www.ohputer.com')],
+    ['www legacy product', ohBundle('https://www.oh.computer')],
+    ['lookalike product', ohBundle('https://ohputer.com.example.test')],
+    ['plain http product', ohBundle('http://ohputer.com')],
+    ['www skill link', ohBundle(OH_CURRENT, { skillOrigin: 'https://www.ohputer.com' })],
+    ['www README link', ohBundle(OH_CURRENT, { readmeOrigin: 'https://www.oh.computer' })],
+    ['other host in the skill', ohBundle(OH_CURRENT, { skillOrigin: 'https://oh.example' })],
+  ]) assert.throws(() => validateBundle(b, 'oh'), undefined, label);
+  const elsewhere = ohBundle(OH_CURRENT); elsewhere.files['skills/oh/SKILL.md'] = elsewhere.files['skills/oh/SKILL.md'].replaceAll(`${OH_CURRENT}/docs/agents`, `${OH_CURRENT}/docs/start`);
+  assert.throws(() => validateBundle(elsewhere, 'oh'), /guide mismatch/);
+  // A legacy origin belongs to its own product only.
+  const sponge = bundle('sponge'); sponge.files['README.md'] += `\nSee ${OH_LEGACY}/docs/agents.\n`; assert.throws(() => validateBundle(sponge, 'sponge'), /allowlist/);
+});
+test('the portfolio may name OH on either origin and nothing else', () => {
+  for (const url of [OH_CURRENT, OH_LEGACY]) { const q = structuredClone(withYiii(portfolio)); q.projects.find((p) => p.id === 'oh').url = url; assert.doesNotThrow(() => validatePortfolio(q), url); }
+  for (const url of ['https://www.ohputer.com', 'https://www.oh.computer', `${OH_CURRENT}/`, 'http://ohputer.com', 'https://ohputer.com.example.test', 'https://ohrouter.com']) {
+    const q = structuredClone(portfolio); q.projects.find((p) => p.id === 'oh').url = url; assert.throws(() => validatePortfolio(q), /identity/, url);
+  }
+  const q = structuredClone(portfolio); q.projects.find((p) => p.id === 'sponge').url = OH_LEGACY; assert.throws(() => validatePortfolio(q), /identity/);
+});
+test('OH app admission binds its archive on either origin to the matching appcast enclosure', () => {
+  for (const origin of [OH_CURRENT, OH_LEGACY]) { const { release, feed } = ohRelease(origin); assert.equal(verifyApp(ohBundle(OH_LEGACY), release, feed).sha256, 'c'.repeat(64), origin); }
+  { const { release, feed } = ohRelease(OH_LEGACY); assert.doesNotThrow(() => verifyApp(ohBundle(OH_CURRENT), release, feed)); }
+  { const { release, feed } = ohRelease(OH_CURRENT, OH_LEGACY); assert.throws(() => verifyApp(ohBundle(OH_CURRENT), release, feed)); }
+  for (const origin of ['https://www.ohputer.com', 'https://www.oh.computer', 'https://yaptake.com']) { const { release, feed } = ohRelease(origin); assert.throws(() => verifyApp(ohBundle(OH_CURRENT), release, feed), /allowlist/, origin); }
+});
+test('OH is read from ohputer.com without redirects, and generated metadata links ohputer.com', async () => {
+  // OH's record still names oh.computer; the site serves every path on ohputer.com.
+  const source = ohBundle(OH_LEGACY, { skillOrigin: OH_CURRENT }); const { release, feed } = ohRelease(OH_LEGACY); const calls = [];
+  const fetchImpl = async (url, options) => {
+    calls.push(url); assert.equal(options.redirect, 'error', url);
+    if (!url.startsWith(`${OH_CURRENT}/`)) return new Response(null, { status: 308, headers: { location: url.replace(OH_LEGACY, OH_CURRENT) } });
+    if (url === `${OH_CURRENT}/integrations/oh.json`) return json(source, { headers: { etag: '"oh-1"' } });
+    if (url === `${OH_CURRENT}/docs/agents`) return new Response(`<h1>${source.manifest.product.name} agent guide</h1>`);
+    if (url === `${OH_CURRENT}/release.json`) return json(release);
+    if (url === `${OH_CURRENT}/appcast.xml`) return new Response(feed);
+    throw new Error(`Unexpected test network request ${url}`);
+  };
+  const result = await reconcile({ portfolio, state: empty(), bundles: {}, selected: ['oh'], fetchImpl });
+  assert.equal(result.outcomes[0].status, 'updated', JSON.stringify(result.outcomes));
+  assert.deepEqual(calls, [`${OH_CURRENT}/integrations/oh.json`, `${OH_CURRENT}/docs/agents`, `${OH_CURRENT}/release.json`, `${OH_CURRENT}/appcast.xml`]);
+  // A guide that only answers on the legacy origin would redirect, which stays refused.
+  const legacyOnly = async (url, options) => url === `${OH_CURRENT}/docs/agents` ? new Response(null, { status: 308 }) : fetchImpl(url, options);
+  assert.equal((await reconcile({ portfolio, state: empty(), bundles: {}, selected: ['oh'], fetchImpl: legacyOnly })).outcomes[0].status, 'pending');
+  for (const origin of [OH_LEGACY, OH_CURRENT]) {
+    const facts = structuredClone(portfolio); facts.projects.find((p) => p.id === 'oh').url = origin;
+    const output = render(result.state, result.bundles, facts); const name = facts.projects.find((p) => p.id === 'oh').name;
+    for (const path of ['plugins/oh/plugin.json', 'plugins/oh/.codex-plugin/plugin.json', 'plugins/oh/.claude-plugin/plugin.json', 'plugins/oh/.cursor-plugin/plugin.json', 'directory/claude/oh/.claude-plugin/plugin.json']) {
+      const manifest = JSON.parse(output[path]); assert.equal(manifest.homepage, `${OH_CURRENT}/docs/agents`, path);
+      assert.ok(!output[path].includes(OH_LEGACY), path);
+    }
+    assert.equal(JSON.parse(output['plugins/oh/plugin.json']).extensions['com.openai'].interface.websiteURL, OH_CURRENT);
+    assert.equal(JSON.parse(output['plugins/oh/.codex-plugin/plugin.json']).interface.websiteURL, OH_CURRENT);
+    assert.equal(JSON.parse(output['plugins/oh/.claude-plugin/plugin.json']).privacyPolicyUrl, `${OH_CURRENT}/privacy`);
+    assert.ok(output['README.md'].includes(`- [${name}](${OH_CURRENT}): `) && !output['README.md'].includes(OH_LEGACY), origin);
+    // The product's own files stay as it wrote them.
+    assert.equal(output['plugins/oh/skills/oh/SKILL.md'], source.files['skills/oh/SKILL.md']); assert.ok(output['plugins/oh/README.md'].startsWith(source.files['README.md'].trimEnd()));
   }
 });
