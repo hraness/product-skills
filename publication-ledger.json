@@ -1323,6 +1323,78 @@
       "contentHash": "de13e6c53dbd05c4dea90793f54e4b33827f8b8427b66296ee8fcbb4eb97349c",
       "publishedAt": "2026-12-01T16:35:41.000Z",
       "url": "https://github.com/hraness/homebrew-tap/blob/0d0da94cbf434654f5afa5ee254052406909e7e0/Formula/oh-router.rb"
+    },
+    {
+      "id": "oh-github-0-1-4-f544dcea",
+      "product": "oh",
+      "channel": "github",
+      "publishedAt": "2026-12-01T19:52:18.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e",
+      "version": "0.1.4",
+      "contentHash": "f544dcea98b6f840f3aff84f8922e8c18deaa6655fc4fed2b96b18047396123b"
+    },
+    {
+      "id": "sponge-github-0-1-8-deb8e750",
+      "product": "sponge",
+      "channel": "github",
+      "publishedAt": "2026-12-01T19:52:18.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e",
+      "version": "0.1.8",
+      "contentHash": "deb8e7505a8440ce97cf3860690e8c577ac6a12b0ee823b0f245c930505a8166"
+    },
+    {
+      "id": "sponge-mcpb-0-1-8-7e90bd1d",
+      "product": "sponge",
+      "channel": "github",
+      "publishedAt": "2026-12-01T19:52:18.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e",
+      "version": "0.1.8",
+      "contentHash": "7e90bd1d81b7f72ebe063d0cb2b6d751ddc865b8bc54901a9cbd895e4d829c54"
+    },
+    {
+      "id": "yaptake-github-0-1-4-c4e963e8",
+      "product": "yaptake",
+      "channel": "github",
+      "publishedAt": "2026-12-01T19:52:18.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e",
+      "version": "0.1.4",
+      "contentHash": "c4e963e8801ae7dc266405b36e6c0790d7dd24e7332979808c0b822fc2dced08"
+    },
+    {
+      "id": "yaptake-mcpb-0-1-4-b276d5d7",
+      "product": "yaptake",
+      "channel": "github",
+      "publishedAt": "2026-12-01T19:52:18.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e",
+      "version": "0.1.4",
+      "contentHash": "b276d5d7af657331f6aa082fa403b9f852554e0772c885a94e1c76fc4ed7d7fd"
+    },
+    {
+      "id": "sponge-mcp-registry-0-109-2",
+      "product": "sponge",
+      "channel": "mcp-registry",
+      "publishedAt": "2026-12-01T19:17:10.586Z",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.109.2",
+      "version": "0.109.2",
+      "contentHash": "0f50f904fa02cb683222f08307849402ce652567c22b478efbb9e71b7a3b6dc1"
+    },
+    {
+      "id": "oh-homebrew-0-2-91-103",
+      "product": "oh",
+      "channel": "homebrew",
+      "version": "0.2.91",
+      "contentHash": "73191ff46a30cf8d757b83a8f1a1da8433b056c83c24a54f452838bb794ad3ce",
+      "publishedAt": "2026-12-01T19:39:21.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/a1850bd1229c03161df6b7196c834caadadb1d8c/Casks/oh.rb"
+    },
+    {
+      "id": "oh-router-homebrew-0-1-31",
+      "product": "oh-router",
+      "channel": "homebrew",
+      "version": "0.1.31",
+      "contentHash": "c9c933ae3bd638eb713f00eef0d0b19d0a4adfc496d0a697b6c5a4eb0b4d2062",
+      "publishedAt": "2026-12-01T19:39:21.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/a1850bd1229c03161df6b7196c834caadadb1d8c/Formula/oh-router.rb"
     }
   ]
 }

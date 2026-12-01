@@ -212,6 +212,14 @@ These rows come from the existing records. The ledger keeps every earlier public
 | OHputer | Homebrew cask | [0.2.88](https://github.com/hraness/homebrew-tap/blob/70d1c11ef64e3e479d90e14ff6ed6a3351d9c6db/Casks/oh.rb) | Published 2026-12-01 |
 | OHputer | Homebrew cask | [0.2.89](https://github.com/hraness/homebrew-tap/blob/0d0da94cbf434654f5afa5ee254052406909e7e0/Casks/oh.rb) | Published 2026-12-01 |
 | oh-router | Homebrew formula | [0.1.30](https://github.com/hraness/homebrew-tap/blob/0d0da94cbf434654f5afa5ee254052406909e7e0/Formula/oh-router.rb) | Published 2026-12-01 |
+| OHputer | GitHub package | [0.1.4](https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e) | Published 2026-12-01 |
+| Sponge | GitHub package | [0.1.8](https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e) | Published 2026-12-01 |
+| Sponge | GitHub package | [0.1.8](https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e) | Published 2026-12-01 |
+| Yaptake | GitHub package | [0.1.4](https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e) | Published 2026-12-01 |
+| Yaptake | GitHub package | [0.1.4](https://github.com/hraness/product-skills/releases/tag/integrations-4a147dd46c7b425e) | Published 2026-12-01 |
+| Sponge | MCP Registry | [0.109.2](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.109.2) | Published 2026-12-01 |
+| OHputer | Homebrew cask | [0.2.91](https://github.com/hraness/homebrew-tap/blob/a1850bd1229c03161df6b7196c834caadadb1d8c/Casks/oh.rb) | Published 2026-12-01 |
+| oh-router | Homebrew formula | [0.1.31](https://github.com/hraness/homebrew-tap/blob/a1850bd1229c03161df6b7196c834caadadb1d8c/Formula/oh-router.rb) | Published 2026-12-01 |
 | DAWN | skills.sh | [Historical listing](https://www.skills.sh/hraness/product-skills/dawn) | First verified 2026-11-14 |
 | Sponge | skills.sh | [Earlier listing; verification required](https://www.skills.sh/hraness/product-skills/sponge) | First verified 2026-11-14 |
 | Textmock | skills.sh | [Listed](https://www.skills.sh/hraness/product-skills/textmock) | First verified 2026-11-14 |
