@@ -1071,6 +1071,33 @@
       "contentHash": "ec40282f6b420e3011021f0d136d8fb30b510ce8ce00759b2ab6cb06665542d2",
       "publishedAt": "2026-11-25T15:02:16.000Z",
       "url": "https://github.com/hraness/homebrew-tap/blob/9312cb7e7e457c06c1f6252bc4d0ca85911daf1d/Formula/oh-router.rb"
+    },
+    {
+      "id": "sponge-mcp-registry-0-107-0",
+      "product": "sponge",
+      "channel": "mcp-registry",
+      "publishedAt": "2026-12-01T00:09:41.022Z",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.107.0",
+      "version": "0.107.0",
+      "contentHash": "4f821f353ab53f4c1198968baf01979773829f2d961bccbf880d2e84b1387397"
+    },
+    {
+      "id": "sponge-mcp-registry-0-108-0",
+      "product": "sponge",
+      "channel": "mcp-registry",
+      "publishedAt": "2026-12-01T03:05:56.238Z",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.108.0",
+      "version": "0.108.0",
+      "contentHash": "deee69e885e14d7e3e603d3e5f01597180d86ab615cb1a4a3919b2f115526120"
+    },
+    {
+      "id": "sponge-mcp-registry-0-108-1",
+      "product": "sponge",
+      "channel": "mcp-registry",
+      "publishedAt": "2026-12-01T05:03:56.617Z",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.108.1",
+      "version": "0.108.1",
+      "contentHash": "31021611f1092be5577aedd048af7c515f2e083bbf915270606a755c78257ac2"
     }
   ]
 }
