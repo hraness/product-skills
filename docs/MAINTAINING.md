@@ -29,19 +29,21 @@ overlays refer to the same files. The local command must already be installed.
 MCP configuration is included only when the product declares that interface.
 
 OH moved from `https://oh.computer` to `https://ohputer.com` on 23 November
-2026. The old origin answers every path with a same-path permanent redirect.
-`PRODUCTS` names each product's current origin and `LEGACY_ORIGINS` its earlier
-one. Records from outside this repository may still name `oh.computer`: OH's
-integration bundle and release record, its bundled skill and README, the
-portfolio and the Homebrew cask and catalog. Each check accepts either origin
-and nothing else, so `www.` hosts stay refused. Addresses that one record pairs
-must agree: the product, install and agent guide addresses share an origin, and
-the appcast enclosure must equal the release archive address. Reconcile reads
-every OH source on `ohputer.com`; a guide named on `oh.computer` is read at the
-same path there, and redirects stay refused. Generated metadata, such as plugin
-homepages, website addresses, listing links and the root README, links the
-current origin. The bundled skill, README and runtime record stay as the product
-wrote them.
+2026. The old origin redirects most addresses permanently to the same path on
+the new one. The files that installed apps, older records and earlier tooling
+releases fetch there answer directly, among them the appcast, the release
+record, the release archives and the integration bundle. `PRODUCTS` names each
+product's current origin and `LEGACY_ORIGINS` its earlier one. Records from
+outside this repository may still name `oh.computer`: OH's integration bundle
+and release record, its bundled skill and README, the portfolio and the Homebrew
+cask and catalog. Each check accepts either origin and nothing else, so `www.`
+hosts stay refused. Addresses that one record pairs must agree: the product,
+install and agent guide addresses share an origin, and the appcast enclosure
+must equal the release archive address. Reconcile reads every OH source on
+`ohputer.com`; a guide named on `oh.computer` is read at the same path there,
+and redirects stay refused. Generated metadata, such as plugin homepages,
+website addresses, listing links and the root README, links the current origin.
+The bundled skill, README and runtime record stay as the product wrote them.
 
 ## Check and package a change
 

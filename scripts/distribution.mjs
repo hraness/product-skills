@@ -16,7 +16,9 @@ import { DIRECTORY_FILE, DIRECTORY_IDS, initialDirectoryObservations, mergePendi
 // line and icon, is the product's own: read it from the portfolio (or the product's bundle),
 // never from a copy here, so a renamed product needs no change in this repository.
 export const PRODUCTS = Object.freeze({ oh: { url: 'https://ohputer.com' }, yaptake: { url: 'https://yaptake.com' }, textmock: { url: 'https://textmock.com' }, sponge: { url: 'https://sponge.computer' } });
-// A product's earlier origin, which answers with a same-path permanent redirect to its url.
+// A product's earlier origin. It redirects most paths to the same path on the product's url,
+// but the files older records name there, such as the release record, appcast, archives and
+// integration bundle, answer directly.
 // Records written before the move may still name it, so comparisons of outside records
 // accept it. Everything generated here uses the product's url. OH moved on 2026-11-23.
 export const LEGACY_ORIGINS = Object.freeze({ oh: Object.freeze(['https://oh.computer']) });
