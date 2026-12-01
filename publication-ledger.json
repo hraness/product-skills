@@ -1233,6 +1233,42 @@
       "contentHash": "2fb06c3440b25cc1aeb2efab2487473e93413dd1fb62c865a9c0fb19b246944f",
       "publishedAt": "2026-11-30T10:27:13.000Z",
       "url": "https://github.com/hraness/homebrew-tap/blob/0e358ce61825fa7c1444a55738556574f24ec1ba/Formula/oh-router.rb"
+    },
+    {
+      "id": "sponge-mcp-registry-0-109-0",
+      "product": "sponge",
+      "channel": "mcp-registry",
+      "publishedAt": "2026-12-01T15:54:20.985Z",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.109.0",
+      "version": "0.109.0",
+      "contentHash": "f292d86044dcd22134e36bc216b83fe01060f4de2464f3599ca9630f4d3f925a"
+    },
+    {
+      "id": "sponge-mcp-registry-0-109-1",
+      "product": "sponge",
+      "channel": "mcp-registry",
+      "publishedAt": "2026-12-01T16:56:22.765Z",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.109.1",
+      "version": "0.109.1",
+      "contentHash": "6c90f296b183f5b7e6feca54d7c771913b403bf4e28ec6ec51f1ea3f0f767242"
+    },
+    {
+      "id": "oh-homebrew-0-2-84-96",
+      "product": "oh",
+      "channel": "homebrew",
+      "version": "0.2.84",
+      "contentHash": "c374f52dfcdbf7cff98f5960e1021affb0f4aa8287b9e585ae688a7ab38d3fa5",
+      "publishedAt": "2026-12-01T05:26:29.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/323ea470b4f646ccf1cd4000fa3d3ea539f64c1b/Casks/oh.rb"
+    },
+    {
+      "id": "oh-router-homebrew-0-1-28",
+      "product": "oh-router",
+      "channel": "homebrew",
+      "version": "0.1.28",
+      "contentHash": "96467e7afb3413982b4e7660a62db17079435d5172fba29292ffc17513aea9d4",
+      "publishedAt": "2026-12-01T05:26:29.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/323ea470b4f646ccf1cd4000fa3d3ea539f64c1b/Formula/oh-router.rb"
     }
   ]
 }

@@ -202,6 +202,10 @@ These rows come from the existing records. The ledger keeps every earlier public
 | Yaptake | Homebrew cask | [0.1.8](https://github.com/hraness/homebrew-tap/blob/f6fdebc308e919512fb5f7b265617fe54e0675d3/Casks/yaptake.rb) | Published 2026-12-01 |
 | OH | Homebrew cask | [0.2.80](https://github.com/hraness/homebrew-tap/blob/0e358ce61825fa7c1444a55738556574f24ec1ba/Casks/oh.rb) | Published 2026-11-30 |
 | oh-router | Homebrew formula | [0.1.27](https://github.com/hraness/homebrew-tap/blob/0e358ce61825fa7c1444a55738556574f24ec1ba/Formula/oh-router.rb) | Published 2026-11-30 |
+| Sponge | MCP Registry | [0.109.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.109.0) | Published 2026-12-01 |
+| Sponge | MCP Registry | [0.109.1](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.109.1) | Published 2026-12-01 |
+| OH | Homebrew cask | [0.2.84](https://github.com/hraness/homebrew-tap/blob/323ea470b4f646ccf1cd4000fa3d3ea539f64c1b/Casks/oh.rb) | Published 2026-12-01 |
+| oh-router | Homebrew formula | [0.1.28](https://github.com/hraness/homebrew-tap/blob/323ea470b4f646ccf1cd4000fa3d3ea539f64c1b/Formula/oh-router.rb) | Published 2026-12-01 |
 | DAWN | skills.sh | [Historical listing](https://www.skills.sh/hraness/product-skills/dawn) | First verified 2026-11-14 |
 | Sponge | skills.sh | [Listed](https://www.skills.sh/hraness/product-skills/sponge) | First verified 2026-11-14 |
 | Textmock | skills.sh | [Listed](https://www.skills.sh/hraness/product-skills/textmock) | First verified 2026-11-14 |
