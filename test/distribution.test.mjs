@@ -360,7 +360,7 @@ test('Claude manifests carry only the listing links each product site serves', a
   }
 });
 
-// OH moved from oh.computer to ohputer.com, which oh.computer answers with a same-path 308.
+// OH moved from oh.computer to ohputer.com. oh.computer redirects most paths there with a same-path 308.
 const OH_LEGACY = 'https://oh.computer'; const OH_CURRENT = 'https://ohputer.com';
 function ohBundle(origin = OH_CURRENT, { skillOrigin = origin, readmeOrigin = origin, guideOrigin = origin, installOrigin = origin } = {}) {
   const p = portfolio.projects.find((project) => project.id === 'oh');
