@@ -1395,6 +1395,15 @@
       "contentHash": "c9c933ae3bd638eb713f00eef0d0b19d0a4adfc496d0a697b6c5a4eb0b4d2062",
       "publishedAt": "2026-12-01T19:39:21.000Z",
       "url": "https://github.com/hraness/homebrew-tap/blob/a1850bd1229c03161df6b7196c834caadadb1d8c/Formula/oh-router.rb"
+    },
+    {
+      "id": "yaptake-mcp-registry-0-1-4",
+      "product": "yaptake",
+      "channel": "mcp-registry",
+      "publishedAt": "2026-12-01T19:52:51.746Z",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fyaptake/versions/0.1.4",
+      "version": "0.1.4",
+      "contentHash": "e9747665c1379dc4f34e4a3fad5bad4a7cda834ec211fba1e14d1d9dcceba15b"
     }
   ]
 }
