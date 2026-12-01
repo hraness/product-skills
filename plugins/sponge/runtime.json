@@ -1,10 +1,10 @@
 {
   "command": "sponge",
-  "version": "0.94.1",
+  "version": "0.109.2",
   "install": {
     "type": "npm",
     "package": "@hraness/sponge",
-    "version": "0.94.1"
+    "version": "0.109.2"
   },
   "node": ">=24.20.0"
 }
