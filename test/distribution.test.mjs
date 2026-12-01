@@ -433,17 +433,20 @@ test('OH is read from ohputer.com without redirects, and generated metadata link
   // A guide that only answers on the legacy origin would redirect, which stays refused.
   const legacyOnly = async (url, options) => url === `${OH_CURRENT}/docs/agents` ? new Response(null, { status: 308 }) : fetchImpl(url, options);
   assert.equal((await reconcile({ portfolio, state: empty(), bundles: {}, selected: ['oh'], fetchImpl: legacyOnly })).outcomes[0].status, 'pending');
+  // Every address in a generated file, compared by parsed origin.
+  const linkedOrigins = (text) => [...text.matchAll(/https?:\/\/[^\s"'()<>\]`]+/g)].map((match) => new URL(match[0]).origin);
   for (const origin of [OH_LEGACY, OH_CURRENT]) {
     const facts = structuredClone(portfolio); facts.projects.find((p) => p.id === 'oh').url = origin;
     const output = render(result.state, result.bundles, facts); const name = facts.projects.find((p) => p.id === 'oh').name;
     for (const path of ['plugins/oh/plugin.json', 'plugins/oh/.codex-plugin/plugin.json', 'plugins/oh/.claude-plugin/plugin.json', 'plugins/oh/.cursor-plugin/plugin.json', 'directory/claude/oh/.claude-plugin/plugin.json']) {
       const manifest = JSON.parse(output[path]); assert.equal(manifest.homepage, `${OH_CURRENT}/docs/agents`, path);
-      assert.ok(!output[path].includes(OH_LEGACY), path);
+      assert.ok(linkedOrigins(output[path]).every((linked) => linked !== OH_LEGACY), path);
     }
     assert.equal(JSON.parse(output['plugins/oh/plugin.json']).extensions['com.openai'].interface.websiteURL, OH_CURRENT);
     assert.equal(JSON.parse(output['plugins/oh/.codex-plugin/plugin.json']).interface.websiteURL, OH_CURRENT);
     assert.equal(JSON.parse(output['plugins/oh/.claude-plugin/plugin.json']).privacyPolicyUrl, `${OH_CURRENT}/privacy`);
-    assert.ok(output['README.md'].includes(`- [${name}](${OH_CURRENT}): `) && !output['README.md'].includes(OH_LEGACY), origin);
+    assert.equal(output['README.md'].split('\n').find((line) => line.startsWith(`- [${name}](https:`)), `- [${name}](${OH_CURRENT}): ${facts.projects.find((p) => p.id === 'oh').short}`, origin);
+    assert.ok(linkedOrigins(output['README.md']).every((linked) => linked !== OH_LEGACY), origin);
     // The product's own files stay as it wrote them.
     assert.equal(output['plugins/oh/skills/oh/SKILL.md'], source.files['skills/oh/SKILL.md']); assert.ok(output['plugins/oh/README.md'].startsWith(source.files['README.md'].trimEnd()));
   }
