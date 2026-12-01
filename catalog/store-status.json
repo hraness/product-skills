@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "products": {
     "oh": {
-      "version": "0.1.3",
-      "contentHash": "32c2d51a24c258403833e00d9a9ca6fd8cad071c603138f71f6ee15245b8a576",
-      "artifactHash": "19a65999eb050d7b2ef540e1ab3040a0d1607db372a694e305b9fbd96b459ee7",
-      "github": "published",
+      "version": "0.1.4",
+      "contentHash": "a318f4e3f8e5320eb87ce1b11df396fec44dedc67e9840dc7f76e46f7d41521c",
+      "artifactHash": "f544dcea98b6f840f3aff84f8922e8c18deaa6655fc4fed2b96b18047396123b",
+      "github": "release_required",
       "skillsSh": "listing_verification_required",
       "skillsShFirstVerifiedAt": null,
       "chatgpt": "review_required",
@@ -13,11 +13,11 @@
       "cursor": "review_required"
     },
     "sponge": {
-      "version": "0.1.7",
-      "contentHash": "c92198a9af00781811e18b58325f9f9044b32463ecd53421e26c92cd59fea315",
-      "artifactHash": "8fd634f0f730f1b7856a2baeeb55f76075ce3a8432a002d83f59d25aa7367c7c",
-      "github": "published",
-      "skillsSh": "listed",
+      "version": "0.1.8",
+      "contentHash": "67fb6502f910ef65c5c9281f9683d02952313ca7c211a61c793531ed57c4c0e7",
+      "artifactHash": "deb8e7505a8440ce97cf3860690e8c577ac6a12b0ee823b0f245c930505a8166",
+      "github": "release_required",
+      "skillsSh": "listing_verification_required",
       "skillsShFirstVerifiedAt": "2026-11-14T23:54:16.409Z",
       "chatgpt": "eligibility_and_review_required",
       "claude": "review_required",
@@ -35,11 +35,11 @@
       "cursor": "review_required"
     },
     "yaptake": {
-      "version": "0.1.3",
-      "contentHash": "201aa144b451f1eda4c406d473c7f3df568d81f09779f41f06a8f78b86fae162",
-      "artifactHash": "deb45273e3a2fe026bde83788dbbf5b2a94a66d380e67a97d9eef44347dd23ff",
-      "github": "published",
-      "skillsSh": "listed",
+      "version": "0.1.4",
+      "contentHash": "c69fd853daee00f974a7ccc4b7f9b573bff392e58dfaefb56870dff1c1229525",
+      "artifactHash": "c4e963e8801ae7dc266405b36e6c0790d7dd24e7332979808c0b822fc2dced08",
+      "github": "release_required",
+      "skillsSh": "listing_verification_required",
       "skillsShFirstVerifiedAt": "2026-11-14T23:54:16.409Z",
       "chatgpt": "eligibility_and_review_required",
       "claude": "review_required",

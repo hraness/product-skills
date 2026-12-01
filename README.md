@@ -4,10 +4,10 @@ Skills for working with [Hraness](https://hraness.com) products from a coding ag
 
 ## Product packages
 
-- [OH](plugins/oh/README.md): Keeps your coding agents working.
-- [Sponge](plugins/sponge/README.md): Reading and notes.
+- [OHputer](plugins/oh/README.md): Run a swarm of coding agents across your own machines.
+- [Sponge](plugins/sponge/README.md): Save web articles and PDFs for later.
 - [Textmock](plugins/textmock/README.md): iMessage mockups.
-- [Yaptake](plugins/yaptake/README.md): Video editor for Mac.
+- [Yaptake](plugins/yaptake/README.md): Edit video by transcript on your Mac.
 
 Read the product package for its app, command and access requirements.
 
@@ -21,9 +21,9 @@ A package available here may still be awaiting directory review or host testing.
 
 ## Product pages
 
-- [OH](https://ohputer.com): Keeps your coding agents working.
-- [Sponge](https://sponge.computer): Reading and notes.
-- [Yaptake](https://yaptake.com): Video editor for Mac.
+- [OHputer](https://ohputer.com): Run a swarm of coding agents across your own machines.
+- [Sponge](https://sponge.computer): Save web articles and PDFs for later.
+- [Yaptake](https://yaptake.com): Edit video by transcript on your Mac.
 - [Textmock](https://textmock.com): iMessage mockups.
 
 ## Check a package

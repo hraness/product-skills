@@ -1,14 +1,14 @@
 {
-  "build": "6",
+  "build": "103",
   "command": "oh-router",
   "install": {
     "type": "app",
-    "url": "https://oh.computer"
+    "url": "https://ohputer.com"
   },
   "platform": {
     "architecture": "arm64",
     "minimumVersion": "15.0",
     "os": "macos"
   },
-  "version": "0.2.0"
+  "version": "0.2.91"
 }
