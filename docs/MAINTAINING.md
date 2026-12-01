@@ -28,6 +28,21 @@ directory. Portable Agent Plugins metadata and Claude, Cursor and OpenAI
 overlays refer to the same files. The local command must already be installed.
 MCP configuration is included only when the product declares that interface.
 
+OH moved from `https://oh.computer` to `https://ohputer.com` on 23 November
+2026. The old origin answers every path with a same-path permanent redirect.
+`PRODUCTS` names each product's current origin and `LEGACY_ORIGINS` its earlier
+one. Records from outside this repository may still name `oh.computer`: OH's
+integration bundle and release record, its bundled skill and README, the
+portfolio and the Homebrew cask and catalog. Each check accepts either origin
+and nothing else, so `www.` hosts stay refused. Addresses that one record pairs
+must agree: the product, install and agent guide addresses share an origin, and
+the appcast enclosure must equal the release archive address. Reconcile reads
+every OH source on `ohputer.com`; a guide named on `oh.computer` is read at the
+same path there, and redirects stay refused. Generated metadata, such as plugin
+homepages, website addresses, listing links and the root README, links the
+current origin. The bundled skill, README and runtime record stay as the product
+wrote them.
+
 ## Check and package a change
 
 ```sh
@@ -169,7 +184,13 @@ not change the content hash. A changed archive or guard for an existing
 version/build stops observation; formatting changes and reverts preserve the
 first record. The OH cask accepts the original command link and its removal
 for the same signed app archive. The OH Router formula must install its three
-commands from the archives in the formula catalog. New entries need
+commands from the archives in the formula catalog. OH archives, homepage and appcast
+guard may name either OH origin; the homepage and guard share one. The OH
+content hash uses the `oh.computer` archive address it was first recorded with,
+so a cask that only changes origin keeps its identity. OH Router archives share
+one home, `https://ohrouter.com` or `https://ohputer.com/router`, and its
+homepage may name either. Its content hash uses the `ohrouter.com` addresses,
+so a formula that only changes home keeps its identity. New entries need
 `Required` and the matching cask or formula installation checks from the
 same `ci.yml` run on main.
 
@@ -349,7 +370,9 @@ markers. The action preserves every byte outside them and reads the portfolio
 facts from `https://hraness.com/portfolio.json`: the four products and the
 profile-only entries in `PROFILE_ONLY`. It checks each entry's id, address and
 icon path, and shows its name and line as the portfolio states them, so a
-renamed product needs no change in this repository. Newly introduced
+renamed product needs no change in this repository. The portfolio may list OH on
+`ohputer.com` or `oh.computer`. Earlier tooling releases accept only
+`oh.computer`, so move the profile pins before the portfolio switches. Newly introduced
 destinations must answer before it proposes a README change.
 
 The caller pins the action to the source SHA of its verified immutable SemVer

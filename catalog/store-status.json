@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "products": {
     "oh": {
-      "version": "0.1.2",
+      "version": "0.1.3",
       "contentHash": "32c2d51a24c258403833e00d9a9ca6fd8cad071c603138f71f6ee15245b8a576",
-      "artifactHash": "de9a65a3603de0215a15bb08b425d6fd87d484a45feb099723757f25950b951a",
-      "github": "published",
+      "artifactHash": "19a65999eb050d7b2ef540e1ab3040a0d1607db372a694e305b9fbd96b459ee7",
+      "github": "release_required",
       "skillsSh": "listing_verification_required",
       "skillsShFirstVerifiedAt": null,
       "chatgpt": "review_required",

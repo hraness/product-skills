@@ -21,7 +21,7 @@ A package available here may still be awaiting directory review or host testing.
 
 ## Product pages
 
-- [OH](https://oh.computer): Keeps your coding agents working.
+- [OH](https://ohputer.com): Keeps your coding agents working.
 - [Sponge](https://sponge.computer): Reading and notes.
 - [Yaptake](https://yaptake.com): Video editor for Mac.
 - [Textmock](https://textmock.com): iMessage mockups.
