@@ -184,6 +184,9 @@ These rows come from the existing records. The ledger keeps every earlier public
 | OH | Homebrew cask | [0.2.11](https://github.com/hraness/homebrew-tap/blob/bd6d9427c9255e652068f03c65adc485e17f42ce/Casks/oh.rb) | Published 2026-11-24 |
 | oh-router | Homebrew formula | [0.1.7](https://github.com/hraness/homebrew-tap/blob/9f306eb11bb75de9da60469529b004af43f9edc4/Formula/oh-router.rb) | Published 2026-11-24 |
 | oh-router | Homebrew formula | [0.1.9](https://github.com/hraness/homebrew-tap/blob/9312cb7e7e457c06c1f6252bc4d0ca85911daf1d/Formula/oh-router.rb) | Published 2026-11-25 |
+| Sponge | MCP Registry | [0.107.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.107.0) | Published 2026-12-01 |
+| Sponge | MCP Registry | [0.108.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.108.0) | Published 2026-12-01 |
+| Sponge | MCP Registry | [0.108.1](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.108.1) | Published 2026-12-01 |
 | DAWN | skills.sh | [Historical listing](https://www.skills.sh/hraness/product-skills/dawn) | First verified 2026-11-14 |
 | Sponge | skills.sh | [Listed](https://www.skills.sh/hraness/product-skills/sponge) | First verified 2026-11-14 |
 | Textmock | skills.sh | [Listed](https://www.skills.sh/hraness/product-skills/textmock) | First verified 2026-11-14 |
