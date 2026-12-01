@@ -220,6 +220,7 @@ These rows come from the existing records. The ledger keeps every earlier public
 | Sponge | MCP Registry | [0.109.2](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.109.2) | Published 2026-12-01 |
 | OHputer | Homebrew cask | [0.2.91](https://github.com/hraness/homebrew-tap/blob/a1850bd1229c03161df6b7196c834caadadb1d8c/Casks/oh.rb) | Published 2026-12-01 |
 | oh-router | Homebrew formula | [0.1.31](https://github.com/hraness/homebrew-tap/blob/a1850bd1229c03161df6b7196c834caadadb1d8c/Formula/oh-router.rb) | Published 2026-12-01 |
+| Yaptake | MCP Registry | [0.1.4](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fyaptake/versions/0.1.4) | Published 2026-12-01 |
 | DAWN | skills.sh | [Historical listing](https://www.skills.sh/hraness/product-skills/dawn) | First verified 2026-11-14 |
 | Sponge | skills.sh | [Earlier listing; verification required](https://www.skills.sh/hraness/product-skills/sponge) | First verified 2026-11-14 |
 | Textmock | skills.sh | [Listed](https://www.skills.sh/hraness/product-skills/textmock) | First verified 2026-11-14 |
