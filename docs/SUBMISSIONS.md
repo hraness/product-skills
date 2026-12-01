@@ -49,7 +49,7 @@ The [submission catalog](../catalog/submissions.json) owns saved searches, revie
 | Sponge | [hridaydutta123/awesome-twitter-tools #81](https://github.com/hridaydutta123/awesome-twitter-tools/pull/81) | 2026-11-18 | Merged 2026-11-23 |
 | Sponge | [cheeaun/awesome-hacker-news #140](https://github.com/cheeaun/awesome-hacker-news/pull/140) | 2026-11-18 | Submitted; open |
 | Sponge, Yaptake | [aviaryan/awesome-no-login-web-apps #1032](https://github.com/aviaryan/awesome-no-login-web-apps/pull/1032) | 2026-11-18 | Submitted; open |
-| Sponge, Textmock, Yaptake | [SecretiveShell/Awesome-llms-txt #481](https://github.com/SecretiveShell/Awesome-llms-txt/pull/481) | 2026-11-18 | Submitted; open |
+| Sponge, Textmock, Yaptake | [SecretiveShell/Awesome-llms-txt #481](https://github.com/SecretiveShell/Awesome-llms-txt/pull/481) | 2026-11-18 | Merged 2026-11-30 |
 | Sponge | [AboutRSS/ALL-about-RSS #182](https://github.com/AboutRSS/ALL-about-RSS/pull/182) | 2026-11-18 | Submitted; open |
 | Sponge | [trungdq88/Awesome-Black-Friday-Cyber-Monday #2841](https://github.com/trungdq88/Awesome-Black-Friday-Cyber-Monday/pull/2841) | 2026-11-18 | Merged 2026-11-18 |
 | Yaptake | [FluidInference/FluidAudio #1175](https://github.com/FluidInference/FluidAudio/pull/1175) | 2026-11-18 | Merged 2026-11-23 |
