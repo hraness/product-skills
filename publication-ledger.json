@@ -1296,6 +1296,33 @@
       "contentHash": "99b87eccc7cd73dffe153d1c7d7e865a9a06a7685f112d63acd74b4538760b94",
       "publishedAt": "2026-12-01T10:25:26.000Z",
       "url": "https://github.com/hraness/homebrew-tap/blob/93c96731bc26c976b1e53cef5ad97b914e1400b2/Casks/oh.rb"
+    },
+    {
+      "id": "oh-homebrew-0-2-88-100",
+      "product": "oh",
+      "channel": "homebrew",
+      "version": "0.2.88",
+      "contentHash": "be69184fd29986ef6f322f259bf03054f130459f19028a655135ef1e3e04b19d",
+      "publishedAt": "2026-12-01T16:11:03.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/70d1c11ef64e3e479d90e14ff6ed6a3351d9c6db/Casks/oh.rb"
+    },
+    {
+      "id": "oh-homebrew-0-2-89-101",
+      "product": "oh",
+      "channel": "homebrew",
+      "version": "0.2.89",
+      "contentHash": "4e921d49ea533d2f18d07b3e7892654398b53929ed101f21b5fc699d0ff8b04e",
+      "publishedAt": "2026-12-01T16:35:41.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/0d0da94cbf434654f5afa5ee254052406909e7e0/Casks/oh.rb"
+    },
+    {
+      "id": "oh-router-homebrew-0-1-30",
+      "product": "oh-router",
+      "channel": "homebrew",
+      "version": "0.1.30",
+      "contentHash": "de13e6c53dbd05c4dea90793f54e4b33827f8b8427b66296ee8fcbb4eb97349c",
+      "publishedAt": "2026-12-01T16:35:41.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/0d0da94cbf434654f5afa5ee254052406909e7e0/Formula/oh-router.rb"
     }
   ]
 }
