@@ -1188,6 +1188,24 @@
       "contentHash": "a093df39a4be68510e28c260a0d6e358b08843d4de88677f3659579e3489dd0a",
       "publishedAt": "2026-11-28T13:42:46.000Z",
       "url": "https://github.com/hraness/homebrew-tap/blob/288b5443860417b08bd80a5f9215dfb8dfd9b27f/Formula/oh-router.rb"
+    },
+    {
+      "id": "oh-homebrew-0-2-69-81",
+      "product": "oh",
+      "channel": "homebrew",
+      "version": "0.2.69",
+      "contentHash": "e6b8bb0163207ff6b12d347240e546ff4e3cf7321756e08fc25ebe0b242b55bf",
+      "publishedAt": "2026-11-29T13:51:06.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/3217e98fafa41b6c42e766a63b38850519ccb627/Casks/oh.rb"
+    },
+    {
+      "id": "oh-router-homebrew-0-1-25",
+      "product": "oh-router",
+      "channel": "homebrew",
+      "version": "0.1.25",
+      "contentHash": "1560df6a805d8397637ca50cee2ebc110fb876ac2c3850daeec2468e48cee581",
+      "publishedAt": "2026-11-29T13:51:06.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/3217e98fafa41b6c42e766a63b38850519ccb627/Formula/oh-router.rb"
     }
   ]
 }
