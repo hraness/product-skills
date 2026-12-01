@@ -1098,6 +1098,15 @@
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.108.1",
       "version": "0.108.1",
       "contentHash": "31021611f1092be5577aedd048af7c515f2e083bbf915270606a755c78257ac2"
+    },
+    {
+      "id": "oh-github-0-1-3-19a65999",
+      "product": "oh",
+      "channel": "github",
+      "publishedAt": "2026-12-01T15:24:50.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-5c696797d0c63d29",
+      "version": "0.1.3",
+      "contentHash": "19a65999eb050d7b2ef540e1ab3040a0d1607db372a694e305b9fbd96b459ee7"
     }
   ]
 }
