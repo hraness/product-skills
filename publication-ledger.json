@@ -1161,6 +1161,33 @@
       "contentHash": "bacac7cbcb187b67658badeee04f6368db3582c071ab8d40d388677520c44428",
       "publishedAt": "2026-11-28T11:02:42.000Z",
       "url": "https://github.com/hraness/homebrew-tap/blob/2f5c10f2ed0009fa43cacac40bdd0df69edd457f/Casks/yaptake.rb"
+    },
+    {
+      "id": "yaptake-homebrew-0-1-7-403",
+      "product": "yaptake",
+      "channel": "homebrew",
+      "version": "0.1.7",
+      "contentHash": "2beb34393660cdf1d57e0c65572e7d96f949eb83f9d4f46141e3a692bd1b8256",
+      "publishedAt": "2026-11-28T17:26:55.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/3f7951add60be3780336ccfd58ec110cb86cb9c1/Casks/yaptake.rb"
+    },
+    {
+      "id": "oh-homebrew-0-2-57-69",
+      "product": "oh",
+      "channel": "homebrew",
+      "version": "0.2.57",
+      "contentHash": "acb0ae8d7ad12cca8f4b50ef7d6743f2ccb74842116504f30c073ce95fc05ee6",
+      "publishedAt": "2026-11-28T13:42:46.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/288b5443860417b08bd80a5f9215dfb8dfd9b27f/Casks/oh.rb"
+    },
+    {
+      "id": "oh-router-homebrew-0-1-19",
+      "product": "oh-router",
+      "channel": "homebrew",
+      "version": "0.1.19",
+      "contentHash": "a093df39a4be68510e28c260a0d6e358b08843d4de88677f3659579e3489dd0a",
+      "publishedAt": "2026-11-28T13:42:46.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/288b5443860417b08bd80a5f9215dfb8dfd9b27f/Formula/oh-router.rb"
     }
   ]
 }
