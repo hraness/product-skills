@@ -1404,6 +1404,60 @@
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fyaptake/versions/0.1.4",
       "version": "0.1.4",
       "contentHash": "e9747665c1379dc4f34e4a3fad5bad4a7cda834ec211fba1e14d1d9dcceba15b"
+    },
+    {
+      "id": "oh-github-0-1-5-393650c3",
+      "product": "oh",
+      "channel": "github",
+      "publishedAt": "2026-12-02T12:42:49.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-b426677e41150975",
+      "version": "0.1.5",
+      "contentHash": "393650c300c5b9cbefea4f6b8c7aad6ceac4f2b95cbd55e9eea88220a3e0364d"
+    },
+    {
+      "id": "sponge-github-0-1-9-e5da53f8",
+      "product": "sponge",
+      "channel": "github",
+      "publishedAt": "2026-12-02T12:42:49.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-b426677e41150975",
+      "version": "0.1.9",
+      "contentHash": "e5da53f83eb0b2237925a70163a4f53600283adf72548867a56533b03130d352"
+    },
+    {
+      "id": "sponge-mcpb-0-1-9-762ecb56",
+      "product": "sponge",
+      "channel": "github",
+      "publishedAt": "2026-12-02T12:42:49.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-b426677e41150975",
+      "version": "0.1.9",
+      "contentHash": "762ecb5683ba6c06c31e99625691810e7a2a8b1ea562df6101bdad4c27c9d88d"
+    },
+    {
+      "id": "sponge-mcp-registry-0-109-3",
+      "product": "sponge",
+      "channel": "mcp-registry",
+      "publishedAt": "2026-12-01T23:10:27.600Z",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.109.3",
+      "version": "0.109.3",
+      "contentHash": "f5d35809bfe4af861a58401ffd0fb3eeb4998c2386eb9094ffdfb222662aa636"
+    },
+    {
+      "id": "oh-homebrew-0-2-92-104",
+      "product": "oh",
+      "channel": "homebrew",
+      "version": "0.2.92",
+      "contentHash": "444fe80ac0e1686573ee63762be15f3e248ed2fa60683dbe07e78d5b10855a35",
+      "publishedAt": "2026-12-01T22:21:21.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/23691e9ecb13269ad9a895303b0c34644f9cc25c/Casks/oh.rb"
+    },
+    {
+      "id": "oh-homebrew-0-2-93-105",
+      "product": "oh",
+      "channel": "homebrew",
+      "version": "0.2.93",
+      "contentHash": "c0d3dbb41f400450a85cb411162e435c6fa601f8908c5a7351bb65de62da4d58",
+      "publishedAt": "2026-12-02T00:59:00.000Z",
+      "url": "https://github.com/hraness/homebrew-tap/blob/465563c851a8b75a33f12a72849b0921fb84cda7/Casks/oh.rb"
     }
   ]
 }
