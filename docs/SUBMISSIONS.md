@@ -227,6 +227,9 @@ These rows come from the existing records. The ledger keeps every earlier public
 | Sponge | MCP Registry | [0.109.3](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hraness%2Fsponge/versions/0.109.3) | Published 2026-12-01 |
 | OHputer | Homebrew cask | [0.2.92](https://github.com/hraness/homebrew-tap/blob/23691e9ecb13269ad9a895303b0c34644f9cc25c/Casks/oh.rb) | Published 2026-12-01 |
 | OHputer | Homebrew cask | [0.2.93](https://github.com/hraness/homebrew-tap/blob/465563c851a8b75a33f12a72849b0921fb84cda7/Casks/oh.rb) | Published 2026-12-02 |
+| OHputer | Homebrew cask | [0.2.94](https://github.com/hraness/homebrew-tap/blob/57c82aaef263966edea3f08ff8b904d7c97ce4df/Casks/oh.rb) | Published 2026-12-02 |
+| oh-router | Homebrew formula | [0.1.36](https://github.com/hraness/homebrew-tap/blob/57c82aaef263966edea3f08ff8b904d7c97ce4df/Formula/oh-router.rb) | Published 2026-12-02 |
+| OHputer | Homebrew cask | [0.2.97](https://github.com/hraness/homebrew-tap/blob/4bcbd68fd17edc0c3ebfee356f0cfd4c422e5693/Casks/oh.rb) | Published 2026-12-02 |
 | DAWN | skills.sh | [Historical listing](https://www.skills.sh/hraness/product-skills/dawn) | First verified 2026-11-14 |
 | Sponge | skills.sh | [Earlier listing; verification required](https://www.skills.sh/hraness/product-skills/sponge) | First verified 2026-11-14 |
 | Textmock | skills.sh | [Listed](https://www.skills.sh/hraness/product-skills/textmock) | First verified 2026-11-14 |
