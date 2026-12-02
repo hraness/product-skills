@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "products": {
     "oh": {
-      "version": "0.1.4",
-      "contentHash": "a318f4e3f8e5320eb87ce1b11df396fec44dedc67e9840dc7f76e46f7d41521c",
-      "artifactHash": "f544dcea98b6f840f3aff84f8922e8c18deaa6655fc4fed2b96b18047396123b",
-      "github": "published",
+      "version": "0.1.5",
+      "contentHash": "742f276ef055f2377146d716e57c053d0b3b0faac33b5e675021a27b9d7a4af9",
+      "artifactHash": "393650c300c5b9cbefea4f6b8c7aad6ceac4f2b95cbd55e9eea88220a3e0364d",
+      "github": "release_required",
       "skillsSh": "listing_verification_required",
       "skillsShFirstVerifiedAt": null,
       "chatgpt": "review_required",
@@ -13,10 +13,10 @@
       "cursor": "review_required"
     },
     "sponge": {
-      "version": "0.1.8",
-      "contentHash": "67fb6502f910ef65c5c9281f9683d02952313ca7c211a61c793531ed57c4c0e7",
-      "artifactHash": "deb8e7505a8440ce97cf3860690e8c577ac6a12b0ee823b0f245c930505a8166",
-      "github": "published",
+      "version": "0.1.9",
+      "contentHash": "0301872142f7165a0d4a38703c579e5d456ce75d3b73eec2cf79ca1fce551a50",
+      "artifactHash": "e5da53f83eb0b2237925a70163a4f53600283adf72548867a56533b03130d352",
+      "github": "release_required",
       "skillsSh": "listing_verification_required",
       "skillsShFirstVerifiedAt": "2026-11-14T23:54:16.409Z",
       "chatgpt": "eligibility_and_review_required",
