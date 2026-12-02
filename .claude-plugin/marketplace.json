@@ -8,13 +8,13 @@
       "name": "oh",
       "source": "./plugins/oh",
       "description": "A Mac workspace for swarmriding with Claude Code and Codex. Split work across sessions, answer an agent’s question and see token usage on your machines.",
-      "version": "0.1.4"
+      "version": "0.1.5"
     },
     {
       "name": "sponge",
       "source": "./plugins/sponge",
       "description": "Save articles and PDFs to a reading library captured by a computer you control. Highlight passages, keep notes, and find ideas through search or your coding agent.",
-      "version": "0.1.8"
+      "version": "0.1.9"
     },
     {
       "name": "textmock",
