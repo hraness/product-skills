@@ -1521,6 +1521,15 @@
       "contentHash": "8e49ce04bf21282782c9c766107880fce58f86dae167943b3a6a839a93658c97",
       "publishedAt": "2026-12-03T04:58:48.000Z",
       "url": "https://github.com/hraness/homebrew-tap/blob/2ef777874b7d2cc3f28da7c4cd995ba35d177b92/Formula/oh-router.rb"
+    },
+    {
+      "id": "oh-github-0-1-7-699d8231",
+      "product": "oh",
+      "channel": "github",
+      "publishedAt": "2026-12-03T14:52:42.000Z",
+      "url": "https://github.com/hraness/product-skills/releases/tag/integrations-57ba2f827022d584",
+      "version": "0.1.7",
+      "contentHash": "699d823110cba63d3a90ba2f28d6eecad12bcc2cdd5d493bd6415235f0d5e08c"
     }
   ]
 }
