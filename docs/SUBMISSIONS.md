@@ -232,7 +232,7 @@ These rows come from the existing records. The ledger keeps every earlier public
 | OHputer | Homebrew cask | [0.2.97](https://github.com/hraness/homebrew-tap/blob/4bcbd68fd17edc0c3ebfee356f0cfd4c422e5693/Casks/oh.rb) | Published 2026-12-02 |
 | DAWN | skills.sh | [Historical listing](https://www.skills.sh/hraness/product-skills/dawn) | First verified 2026-11-14 |
 | Sponge | skills.sh | [Earlier listing; verification required](https://www.skills.sh/hraness/product-skills/sponge) | First verified 2026-11-14 |
-| Textmock | skills.sh | [Listed](https://www.skills.sh/hraness/product-skills/textmock) | First verified 2026-11-14 |
+| Textmock | skills.sh | [Earlier listing; verification required](https://www.skills.sh/hraness/product-skills/textmock) | First verified 2026-11-14 |
 | Yaptake | skills.sh | [Earlier listing; verification required](https://www.skills.sh/hraness/product-skills/yaptake) | First verified 2026-11-14 |
 
 ## Host directories
