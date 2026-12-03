@@ -1,5 +1,5 @@
 {
-  "build": "111",
+  "build": "119",
   "command": "oh-router",
   "install": {
     "type": "app",
@@ -10,5 +10,5 @@
     "minimumVersion": "15.0",
     "os": "macos"
   },
-  "version": "0.2.99"
+  "version": "0.2.107"
 }
