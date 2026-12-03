@@ -234,6 +234,7 @@ These rows come from the existing records. The ledger keeps every earlier public
 | Textmock | GitHub package | [0.1.4](https://github.com/hraness/product-skills/releases/tag/integrations-35089573d3e36757) | Published 2026-12-03 |
 | OHputer | Homebrew cask | [0.2.99](https://github.com/hraness/homebrew-tap/blob/2ef777874b7d2cc3f28da7c4cd995ba35d177b92/Casks/oh.rb) | Published 2026-12-03 |
 | oh-router | Homebrew formula | [0.1.39](https://github.com/hraness/homebrew-tap/blob/2ef777874b7d2cc3f28da7c4cd995ba35d177b92/Formula/oh-router.rb) | Published 2026-12-03 |
+| OHputer | GitHub package | [0.1.7](https://github.com/hraness/product-skills/releases/tag/integrations-57ba2f827022d584) | Published 2026-12-03 |
 | DAWN | skills.sh | [Historical listing](https://www.skills.sh/hraness/product-skills/dawn) | First verified 2026-11-14 |
 | Sponge | skills.sh | [Earlier listing; verification required](https://www.skills.sh/hraness/product-skills/sponge) | First verified 2026-11-14 |
 | Textmock | skills.sh | [Earlier listing; verification required](https://www.skills.sh/hraness/product-skills/textmock) | First verified 2026-11-14 |
