@@ -8,7 +8,7 @@
       "name": "oh",
       "source": "./plugins/oh",
       "description": "A Mac workspace for swarmriding with Claude Code and Codex. Split work across sessions, answer an agent’s question and see token usage on your machines.",
-      "version": "0.1.7"
+      "version": "0.1.8"
     },
     {
       "name": "sponge",
